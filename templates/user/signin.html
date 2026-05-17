@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Đăng nhập - KTXFoods</title>
+
+    <!-- TAILWIND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ICON -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/signin.css') }}">
+
+</head>
+
+<body>
+
+    <div class="signin-container">
+
+        <!-- HEADER -->
+        <div class="signin-header">
+
+            <a href="/"
+               class="logo-box">
+
+                <div class="logo-icon">
+
+                    <i class="fa-solid fa-bowl-food"></i>
+
+                </div>
+
+                <span class="logo-text">
+
+                    KTX<span>foods</span>
+
+                </span>
+
+            </a>
+
+            <h2>ĐĂNG NHẬP</h2>
+
+            <p>
+                Chào mừng bạn quay trở lại 🍜
+            </p>
+
+        </div>
+
+        <!-- FORM -->
+        <form id="signinForm">
+
+            <!-- LEFT -->
+            <div class="form-left">
+
+                <!-- PHONE -->
+                <div class="input-box">
+
+                    <label>Số điện thoại</label>
+
+                    <input type="text"
+                           name="phone"
+                           placeholder="Nhập số điện thoại"
+                           required>
+
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="input-box">
+
+                    <label>Mật khẩu</label>
+
+                    <input type="password"
+                           name="password"
+                           placeholder="Nhập mật khẩu"
+                           required>
+
+                </div>
+
+                <!-- BUTTON -->
+                <button type="submit"
+                        class="submit-btn">
+
+                    ĐĂNG NHẬP NGAY
+
+                </button>
+
+                <!-- MESSAGE -->
+                <p id="signinMessage"></p>
+
+            </div>
+
+            <!-- RIGHT -->
+            <div class="form-right">
+
+                <div class="right-card">
+
+                    <i class="fa-solid fa-burger"></i>
+
+                    <h3>
+                        KTXFoods
+                    </h3>
+
+                    <p>
+                        Đăng nhập để đặt món nhanh hơn
+                        và nhận ưu đãi sinh viên 🎓
+                    </p>
+
+                    <div class="right-links">
+
+                        <p>
+
+                            Chưa có tài khoản?
+
+                        </p>
+
+                        <a href="/register">
+
+                            Đăng ký tại đây
+
+                        </a>
+
+                    </div>
+
+                    <div class="right-links">
+
+                        <a href="#">
+
+                            Quên mật khẩu?
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/signin.js') }}"></script>
+
+</body>
+
+</html>

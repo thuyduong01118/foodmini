@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/register.css') }}">
+</head>
+
+<body>
+
+    <!-- BUTTON -->
+    <button id="registerBtn" class="register-nav-btn">
+        Register
+    </button>
+
+    <!-- MODAL -->
+    <div id="registerModal" class="register-modal">
+
+        <div class="register-container">
+
+            <!-- CLOSE -->
+            <span id="closeBtn" class="close-btn">
+                &times;
+            </span>
+
+            <!-- HEADER -->
+            <div class="register-header">
+
+                <a href="/" class="flex items-center space-x-2 justify-center">
+
+                    <div class="bg-[#FF0000]
+                                text-white
+                                p-2
+                                rounded-full
+                                w-12
+                                h-12
+                                flex
+                                items-center
+                                justify-center
+                                shadow-md">
+
+                        <i class="fa-solid fa-bowl-food text-xl"></i>
+
+                    </div>
+
+                    <span class="text-3xl
+                                font-black
+                                text-[#FF0000]
+                                tracking-wide">
+
+                        KTX<span class="text-gray-800">foods</span>
+
+                    </span>
+
+                </a>
+
+                <h2>KTXFoods</h2>
+
+                <p>
+                    Đăng ký tài khoản để đặt món nhanh hơn
+                </p>
+
+            </div>
+
+            <!-- FORM -->
+            <form id="registerForm" onsubmit="return false;">
+
+                <!-- LEFT -->
+                <div class="form-left">
+
+                    <div class="register-title">
+                        ĐĂNG KÝ THÀNH VIÊN
+                    </div>
+
+                    <div class="input-box">
+                        <label>Họ và tên</label>
+
+                        <input type="text"
+                               name="name"
+                               required>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Số điện thoại</label>
+
+                        <input type="text"
+                               name="phone"
+                               required>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Email</label>
+
+                        <input type="email"
+                               name="email"
+                               required>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Địa chỉ</label>
+
+                        <select name="address" required>
+
+                            <option value="">
+                                -- Chọn khu --
+                            </option>
+
+                            <option value="A1">A1</option>
+                            <option value="A2">A2</option>
+                            <option value="A3">A3</option>
+
+                            <option value="B1">B1</option>
+                            <option value="B2">B2</option>
+
+                            <option value="C1">C1</option>
+                            <option value="C2">C2</option>
+
+                            <option value="D1">D1</option>
+                            <option value="D2">D2</option>
+
+                            <option value="E1">E1</option>
+
+                            <option value="F1">F1</option>
+
+                            <option value="G1">G1</option>
+
+                        </select>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Mật khẩu</label>
+
+                        <input type="password"
+                               name="password"
+                               required>
+                    </div>
+
+                    <div class="button-group">
+
+                        <button type="submit"
+                                class="submit-btn">
+
+                            ĐĂNG KÝ NGAY
+
+                        </button>
+
+                    </div>
+
+                    <!-- MESSAGE -->
+                    <p id="registerMessage"></p>
+
+                </div>
+
+                <!-- RIGHT -->
+                <div class="form-right">
+
+                    <p>
+                        Đăng ký để nhận ưu đãi sinh viên
+                    </p>
+
+                    <p>
+                        Đã có tài khoản?
+                        <a href="/signin">
+                            Đăng nhập tại đây
+                        </a>
+                    </p>
+
+                    <p>
+                        <strong>Liên hệ hỗ trợ</strong>
+                    </p>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/register.js') }}"></script>
+
+</body>
+
+</html>
