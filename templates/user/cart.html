@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng - FoodMini</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+
+            <a href="{{ url_for('user.home') }}">
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                    class="h-12">
+            </a>
+
+            <div class="flex items-center space-x-4 text-gray-600">
+
+                <a href="{{ url_for('user.view_cart') }}"
+                   class="hover:text-[#FF0000] text-xl p-1 relative">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    <span class="absolute -top-1 -right-1 bg-[#FF0000] text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold">
+
+                        {{ session.get('cart', {}).values()|sum }}
+
+                    </span>
+
+                </a>
+
+                <div class="hidden sm:flex items-center space-x-2 border-l pl-4 font-medium text-sm">
+
+                    {% if session.get("user_id") %}
+
+                    <span class="text-[#008000] font-bold">
+
+                        Xin chào {{ session.get("user_name") }}
+
+                    </span>
+
+                    <span class="text-gray-300">|</span>
+
+                    <a href="/logout"
+                       class="hover:text-[#FF0000]">
+
+                        Logout
+
+                    </a>
+
+                    {% else %}
+
+                    <a href="/signin"
+                       class="hover:text-[#FF0000]">
+
+                        Đăng nhập
+
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- CONTENT -->
+
+    <main class="container mx-auto px-4 py-8">
+
+        <h1 class="text-3xl font-black text-[#FF0000] mb-6 uppercase">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            Giỏ Hàng
+
+        </h1>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+
+            <!-- DANH SÁCH MÓN -->
+
+            <div class="lg:col-span-2 space-y-4">
+
+                {% if foods %}
+
+                    {% for item in foods %}
+
+                    <div class="bg-white rounded-2xl shadow-lg p-4">
+
+
+                        <div class="flex-1">
+
+                            <h3 class="font-bold text-lg text-gray-800">
+
+                                {{ item.food.name }}
+
+                            </h3>
+
+                            <p class="text-sm text-[#008000] font-semibold mt-1">
+
+                                <i class="fa-solid fa-store"></i>
+
+                                {{ item.food.restaurant.name }}
+
+                            </p>
+
+                            <p class="text-sm text-gray-500 mt-1">
+
+                                {{ item.food.description }}
+
+                            </p>
+
+                            <p class="text-[#FF0000] font-black text-lg mt-2">
+
+                                {{ "{:,.0f}".format(item.food.price) }} đ
+
+                            </p>
+
+                        </div>
+
+                        <div class="flex flex-col justify-between items-end">
+
+                            <div class="flex items-center gap-3">
+
+                                <a href="{{ url_for('user.decrease_cart',
+                                                    food_id=item.food.id) }}"
+                                class="w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center">
+
+                                    -
+
+                                </a>
+
+                                <span class="font-bold text-lg">
+
+                                    {{ item.quantity }}
+
+                                </span>
+
+                                <a href="{{ url_for('user.increase_cart',
+                                                    food_id=item.food.id) }}"
+                                class="w-8 h-8 rounded-full bg-[#008000] text-white hover:bg-green-700 flex items-center justify-center">
+
+                                    +
+
+                                </a>
+
+                            </div>
+
+                            <div class="text-right">
+
+                                <p class="font-bold text-gray-800">
+
+                                    {{ "{:,.0f}".format(item.subtotal) }} đ
+
+                                </p>
+
+                                <a href="{{ url_for('user.remove_cart',
+                                                    food_id=item.food.id) }}"
+                                class="text-red-500 text-sm hover:underline">
+
+                                    Xóa
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                <!-- GIỎ HÀNG TRỐNG -->
+
+                <div class="bg-white rounded-2xl shadow-lg p-10 text-center">
+
+                    <i class="fa-solid fa-cart-shopping text-6xl text-gray-300"></i>
+
+                    <h3 class="mt-4 text-xl font-bold text-gray-700">
+
+                        Giỏ hàng đang trống
+
+                    </h3>
+
+                    <p class="text-gray-500 mt-2">
+
+                        Hãy chọn món ăn yêu thích của bạn
+
+                    </p>
+
+                    <a href="{{ url_for('user.home') }}"
+                       class="inline-block mt-5 bg-[#FF0000] hover:bg-red-700 text-white px-6 py-3 rounded-xl font-bold">
+
+                        Đặt món ngay
+
+                    </a>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- THANH TOÁN -->
+
+            <div>
+
+                <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+
+                    <h3 class="text-xl font-bold mb-4">
+
+                        Tóm tắt đơn hàng
+
+                    </h3>
+
+                    <div class="flex justify-between mb-3">
+
+                        <span>Tạm tính</span>
+
+                        <span>
+
+                            {{ "{:,.0f}".format(total) }} đ
+
+                        </span>
+
+                    </div>
+
+                    <div class="flex justify-between mb-3">
+
+                        <span>Phí giao hàng</span>
+
+                        <span>
+                            {{ "{:,.0f}".format(shipping_fee) }} đ
+                        </span>
+
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="flex justify-between text-xl font-black">
+
+                        <span>Tổng cộng</span>
+
+                        <span class="text-[#FF0000]">
+
+                            {{ "{:,.0f}".format(total + shipping_fee) }} đ
+
+                        </span>
+
+                    </div>
+
+                    <a href="{{ url_for('user.checkout') }}"
+                    class="block text-center w-full mt-6 bg-[#008000] hover:bg-green-700 text-white py-3 rounded-xl font-bold">
+
+                        Thanh Toán
+
+                    </a>
+
+                    <a href="{{ url_for('user.home') }}"
+                       class="block text-center mt-4 text-gray-500 hover:text-[#FF0000]">
+
+                        ← Tiếp tục mua
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

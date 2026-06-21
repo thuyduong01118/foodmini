@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Requests</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- HEADER -->
+<header class="border-b-2 border-[#FF0000] bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+
+        <div class="flex items-center space-x-2">
+            <div class="bg-[#FF0000] text-white p-2 rounded-full w-10 h-10 flex items-center justify-center">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <span class="text-xl font-black text-[#FF0000]">
+                Admin <span class="text-gray-800">Dashboard</span>
+            </span>
+        </div>
+
+        <span class="font-bold text-green-600">
+            ⚙️ Quản lý yêu cầu
+        </span>
+
+    </div>
+</header>
+
+<!-- CONTENT -->
+<div class="container mx-auto px-4 py-10 space-y-10">
+
+    <!-- VENDORS -->
+    <div>
+
+        <h2 class="text-xl font-black text-[#FF0000] mb-4">
+            🏪 Vendor Requests
+        </h2>
+
+        {% if vendors %}
+        <div class="grid md:grid-cols-2 gap-4">
+
+            {% for v in vendors %}
+            <div class="bg-white rounded-2xl shadow p-5 border hover:shadow-lg transition">
+
+                <p class="font-bold text-lg">
+                    {{ v.fullname }}
+                </p>
+
+                <p class="text-sm text-gray-500">
+                    📞 {{ v.phone }} <br>
+                    ✉️ {{ v.email }}
+                </p>
+
+                <div class="mt-4 flex gap-2">
+
+                    <button onclick="approve({{ v.id }})"
+                        class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-bold">
+                        ✔ Duyệt
+                    </button>
+
+                    <button onclick="reject({{ v.id }})"
+                        class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-bold">
+                        ✖ Từ chối
+                    </button>
+
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+        {% else %}
+        <p class="text-gray-500">Không có vendor nào</p>
+        {% endif %}
+
+    </div>
+
+    <!-- SHIPPERS -->
+    <div>
+
+        <h2 class="text-xl font-black text-[#FF0000] mb-4">
+            🚴 Shipper Requests
+        </h2>
+
+        {% if shippers %}
+        <div class="grid md:grid-cols-2 gap-4">
+
+            {% for s in shippers %}
+            <div class="bg-white rounded-2xl shadow p-5 border hover:shadow-lg transition">
+
+                <p class="font-bold text-lg">
+                    {{ s.fullname }}
+                </p>
+
+                <p class="text-sm text-gray-500">
+                    📞 {{ s.phone }} <br>
+                    ✉️ {{ s.email }}
+                </p>
+
+                <div class="mt-4 flex gap-2">
+
+                    <button onclick="approve({{ s.id }})"
+                        class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-bold">
+                        ✔ Duyệt
+                    </button>
+
+                    <button onclick="reject({{ s.id }})"
+                        class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-bold">
+                        ✖ Từ chối
+                    </button>
+
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+        {% else %}
+        <p class="text-gray-500">Không có shipper nào</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+<!-- JS -->
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+
+</body>
+</html>

@@ -1,34 +1,48 @@
 from extensions import db
-from datetime import datetime
+from datetime import datetime, timezone
 
 class Order(db.Model):
-    __tablename__ = 'orders'
+
+    __tablename__ = "orders"
 
     id = db.Column(db.Integer, primary_key=True)
 
-    user_id = db.Column(
-        db.Integer,
-        db.ForeignKey('users.id'),
-        nullable=False
-    )
-
     restaurant_id = db.Column(
         db.Integer,
-        db.ForeignKey('restaurants.id'),
-        nullable=False
+        db.ForeignKey("restaurants.id")
     )
 
-    total_price = db.Column(db.Float, nullable=False)
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id")
+    )
+
+    shipper_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=True
+    )
+
+    total_price = db.Column(db.Float)
+
+    delivery_address = db.Column(
+        db.String(255)
+    )
+
+    payment_method = db.Column(
+        db.String(50),
+        default="COD"
+    )
 
     status = db.Column(
-        db.String(20),
-        default='pending'
+        db.String(50),
+        default="Pending"
     )
 
-    created_at = db.Column(
-        db.DateTime,
-        default=datetime.utcnow
+    items = db.relationship(
+        "OrderItem",
+        backref="order",
+        lazy=True
     )
-
-    def __repr__(self):
-        return f"<Order {self.id}>"
+    created_at = db.Column( db.DateTime, default=lambda: datetime.now(timezone.utc) )
+    

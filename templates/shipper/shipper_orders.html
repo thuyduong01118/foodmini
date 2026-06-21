@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shipper Orders</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/shipper_dashboard.css') }}">
+</head>
+
+<body>
+
+<h1>Đơn hàng chờ nhận</h1>
+
+<table>
+
+    <tr>
+        <th>Mã đơn</th>
+        <th>Tổng tiền</th>
+        <th>Trạng thái</th>
+        <th></th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+
+        <td>#{{ order.id }}</td>
+
+        <td>{{ order.total_price }}</td>
+
+        <td>{{ order.status }}</td>
+
+        <td>
+
+            <a
+             href="/shipper/orders/{{ order.id }}/pickup">
+
+                Nhận đơn
+
+            </a>
+
+        </td>
+
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

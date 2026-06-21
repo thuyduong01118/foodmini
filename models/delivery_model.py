@@ -1,36 +1,18 @@
 from extensions import db
-from datetime import datetime
+from datetime import datetime, timezone
 
 class Delivery(db.Model):
-    __tablename__ = 'deliveries'
+    __tablename__ = "deliveries"
 
     id = db.Column(db.Integer, primary_key=True)
 
-    order_id = db.Column(
-        db.Integer,
-        db.ForeignKey('orders.id'),
-        nullable=False
-    )
+    order_id = db.Column(db.Integer, db.ForeignKey("orders.id"))
+    shipper_id = db.Column(db.Integer, db.ForeignKey("users.id"))
 
-    shipper_id = db.Column(
-        db.Integer,
-        db.ForeignKey('users.id'),
-        nullable=False
-    )
-
-    status = db.Column(
-        db.String(20),
-        default='waiting'
-    )
-
-    estimated_time = db.Column(db.String(50))
-
-    delivery_time = db.Column(db.DateTime)
+    status = db.Column(db.String(50), default="Waiting")
+    location = db.Column(db.String(255))
 
     created_at = db.Column(
         db.DateTime,
-        default=datetime.utcnow
+        default=lambda: datetime.now(timezone.utc)
     )
-
-    def __repr__(self):
-        return f"<Delivery {self.id}>"

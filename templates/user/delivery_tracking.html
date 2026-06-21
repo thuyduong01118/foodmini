@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tracking đơn hàng</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- HEADER giống KTXfoods -->
+<header class="border-b-2 border-[#FF0000] bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+
+        <div class="flex items-center space-x-2">
+            <div class="bg-[#FF0000] text-white p-2 rounded-full w-10 h-10 flex items-center justify-center">
+                <i class="fa-solid fa-bowl-food"></i>
+            </div>
+            <span class="text-xl font-black text-[#FF0000]">
+                KTX<span class="text-gray-800">foods</span>
+            </span>
+        </div>
+
+        <span class="font-bold text-green-600">
+            Tracking đơn hàng
+        </span>
+
+    </div>
+</header>
+
+<!-- BODY -->
+<div class="container mx-auto px-4 py-10">
+
+    <!-- CARD WRAP -->
+    <div class="mt-8 max-w-xl mx-auto bg-white rounded-2xl shadow-lg p-6 border">
+
+        <h2 class="text-xl font-black text-[#FF0000] mb-6 text-center">
+            Trạng thái đơn hàng
+        </h2>
+
+        <!-- Step 1 -->
+        <div class="flex items-center space-x-3 mb-4">
+            <div class="w-3 h-3 rounded-full 
+                {% if order.status in ['Pending','Confirmed','Shipping','Delivered'] %}
+                    bg-green-500
+                {% else %}
+                    bg-gray-300
+                {% endif %}">
+            </div>
+
+            <span class="text-sm">
+                {% if order.status in ["Pending","Confirmed","Shipping","Delivered"] %}
+                    Đặt hàng thành công
+                {% else %}
+                    Đặt hàng
+                {% endif %}
+            </span>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="flex items-center space-x-3 mb-4">
+            <div class="w-3 h-3 rounded-full 
+                {% if order.status in ['Confirmed','Shipping','Delivered'] %}
+                    bg-green-500
+                {% else %}
+                    bg-gray-300
+                {% endif %}">
+            </div>
+
+            <span class="text-sm">
+                {% if order.status in ["Confirmed","Shipping","Delivered"] %}
+                    Nhà hàng đã xác nhận
+                {% else %}
+                    Chờ nhà hàng xác nhận
+                {% endif %}
+            </span>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="flex items-center space-x-3 mb-4">
+            <div class="w-3 h-3 rounded-full 
+                {% if order.status in ['Shipping','Delivered'] %}
+                    bg-green-500
+                {% else %}
+                    bg-gray-300
+                {% endif %}">
+            </div>
+
+            <span class="text-sm">
+                {% if order.status in ["Shipping","Delivered"] %}
+                    Shipper đã nhận đơn
+                {% else %}
+                    Chờ shipper nhận đơn
+                {% endif %}
+            </span>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="flex items-center space-x-3 mb-4">
+            <div class="w-3 h-3 rounded-full 
+                {% if order.status == 'Shipping' %}
+                    bg-yellow-500
+                {% elif order.status == 'Delivered' %}
+                    bg-green-500
+                {% else %}
+                    bg-gray-300
+                {% endif %}">
+            </div>
+
+            <span class="text-sm">
+                {% if order.status == "Shipping" %}
+                    Đang giao hàng
+                {% elif order.status == "Delivered" %}
+                    Đã giao hàng
+                {% else %}
+                    Chờ giao hàng
+                {% endif %}
+            </span>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="flex items-center space-x-3">
+            <div class="w-3 h-3 rounded-full 
+                {% if order.status == 'Delivered' %}
+                    bg-green-600
+                {% else %}
+                    bg-gray-300
+                {% endif %}">
+            </div>
+
+            <span class="text-sm">
+                {% if order.status == "Delivered" %}
+                    Hoàn thành
+                {% else %}
+                    Chưa hoàn thành
+                {% endif %}
+            </span>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT GIỮ NGUYÊN 100% -->
+<script>
+const orderId = {{ order.id }};
+</script>
+
+<script>
+setInterval(async () => {
+
+    try {
+        const res = await fetch(window.location.pathname + "/json");
+        const data = await res.json();
+
+        console.log("STATUS:", data.status);
+
+        if (data.status === "Delivered") {
+            window.location = `/order-success/${orderId}`;
+        }
+
+    } catch (err) {
+        console.log(err);
+    }
+
+}, 3000);
+</script>
+
+</body>
+</html>

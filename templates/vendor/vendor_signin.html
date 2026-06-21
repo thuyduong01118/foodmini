@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Login - KTXfoods</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+<div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
+
+    <!-- LOGO -->
+    <div class="text-center mb-6">
+        <a href="/vendor">
+            <img src="{{ url_for('static', filename='images/logo.png') }}">
+        </a>
+
+        <h2 class="text-2xl font-black text-red-500">
+            Vendor Login
+        </h2>
+        {% if message %}
+        <div class="bg-yellow-100 text-yellow-800 p-3 rounded-lg mb-4">
+            {{ message }}
+        </div>
+        {% endif %}
+
+        <p class="text-gray-500 text-sm">
+            Đăng nhập hệ thống Vendor
+        </p>
+    </div>
+
+    <!-- FORM -->
+    <form method="POST" action="/vendor/signin" class="space-y-4">
+
+        <input type="email"
+               name="email"
+               placeholder="Email"
+               class="w-full border p-3 rounded-lg">
+
+        <input type="password"
+               name="password"
+               placeholder="Mật khẩu"
+               class="w-full border p-3 rounded-lg">
+
+        <button type="submit"
+                class="w-full bg-red-500 text-white py-3 rounded-lg font-bold hover:bg-red-600 transition">
+            Đăng nhập
+        </button>
+
+    </form>
+
+    <!-- LINK -->
+    <p class="text-center text-sm mt-4">
+        Chưa có tài khoản?
+        <a href="/vendor/register" class="text-red-500 font-bold">
+            Đăng ký
+        </a>
+    </p>
+
+</div>
+
+</body>
+</html>

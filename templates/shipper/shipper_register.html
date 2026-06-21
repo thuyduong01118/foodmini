@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Shipper Register</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- HEADER -->
+<header class="border-b-2 border-[#FF0000] bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+
+        <div class="flex items-center space-x-2">
+            <div class="bg-[#FF0000] text-white p-2 rounded-full w-10 h-10 flex items-center justify-center">
+                <i class="fa-solid fa-motorcycle"></i>
+            </div>
+            <span class="text-xl font-black text-[#FF0000]">
+                Shipper <span class="text-gray-800">Register</span>
+            </span>
+        </div>
+
+        <span class="font-bold text-green-600">
+            Đăng ký giao hàng
+        </span>
+
+    </div>
+</header>
+
+<!-- FORM -->
+<div class="container mx-auto px-4 py-12 flex justify-center">
+
+    <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md border">
+
+        <h1 class="text-2xl font-black text-[#FF0000] mb-6 text-center">
+            Tạo tài khoản shipper
+        </h1>
+
+        <form method="POST" action="/shipper/register" class="space-y-4">
+
+            <input name="fullname"
+                   placeholder="Họ tên"
+                   class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400">
+
+            <input name="email"
+                   placeholder="Email"
+                   class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400">
+
+            <input name="password"
+                   type="password"
+                   placeholder="Mật khẩu"
+                   class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400">
+
+            <input name="phone"
+                   placeholder="SĐT"
+                   class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400">
+
+            <input name="address"
+                   placeholder="Địa chỉ"
+                   class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400">
+
+            <button type="submit"
+                    class="w-full bg-[#FF0000] hover:bg-red-700 text-white font-bold py-2.5 rounded-xl shadow transition">
+                Đăng ký shipper
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

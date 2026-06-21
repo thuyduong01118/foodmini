@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Shipper Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shipper.css') }}">
+</head>
+
+<body>
+
+
+
+<h2>Đơn hàng chờ nhận</h2>
+
+<table border="1" width="100%">
+    <tr>
+        <th>ID</th>
+        <th>Tổng tiền</th>
+        <th>Trạng thái</th>
+        <th>Hành động</th>
+    </tr>
+
+    {% for o in pending_orders %}
+    <tr>
+        <td>{{ o.id }}</td>
+        <td>{{ o.total_price }}</td>
+        <td>{{ o.status }}</td>
+        <td>
+            <button class="accept-btn" data-id="{{ o.id }}">
+                Nhận đơn
+            </button>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script src="{{ url_for('static', filename='js/shipper.js') }}"></script>
+<h2>Đơn đang giao</h2>
+
+{% for o in orders if o.status == "Shipping" and o.shipper_id == session["shipper_id"] %}
+
+    <tr>
+        <td>{{ o.id }}</td>
+        <td>{{ o.total_price }}</td>
+        <td>{{ o.status }}</td>
+        <td>
+            <button class="done-btn" data-id="{{ o.id }}">
+                Giao xong
+            </button>
+        </td>
+    </tr>
+
+    {% endfor %}
+<h2></h2>
+
+<table border="1" width="100%">
+    <tr>
+        <th>ID</th>
+        <th>Tổng tiền</th>
+        <th>Trạng thái</th>
+        <th>Hành động</th>
+    </tr>
+
+    {% for o in shipping_orders %}
+    <tr>
+        <td>{{ o.id }}</td>
+        <td>{{ o.total_price }}</td>
+        <td>{{ o.status }}</td>
+        <td>
+            <button class="done-btn" data-id="{{ o.id }}">
+                Hoàn thành đơn
+            </button>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</body>
+<script src="shipper.js"></script>
+</html>

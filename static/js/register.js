@@ -1,38 +1,55 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+    console.log("REGISTER JS RUNNING");
+
     const modal = document.getElementById("registerModal");
 
     const btn = document.getElementById("registerBtn");
 
     const closeBtn = document.getElementById("closeBtn");
 
+    const cancelBtn = document.getElementById("cancelBtn");
+
     const form = document.getElementById("registerForm");
 
     const message = document.getElementById("registerMessage");
 
-    // OPEN
+    // OPEN MODAL
     btn.onclick = () => {
+
         modal.style.display = "flex";
     };
 
-    // CLOSE
+    // CLOSE X
     closeBtn.onclick = () => {
+
         modal.style.display = "none";
     };
 
-    // SUBMIT
+    // CANCEL BUTTON
+
+
+    // SUBMIT FORM
     form.addEventListener("submit", async (e) => {
 
         e.preventDefault();
 
+        message.innerText = "";
+
         const data = {
 
             name: form.name.value,
+
             email: form.email.value,
+
             phone: form.phone.value,
+
             address: form.address.value,
+
             password: form.password.value
         };
+
+        console.log(data);
 
         try {
 
@@ -48,6 +65,8 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             const result = await res.json();
+
+            console.log(result);
 
             if (res.ok) {
 

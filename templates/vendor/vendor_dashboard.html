@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Vendor Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vendor_dashboard.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo-box">
+            <img src="{{ url_for('static', filename='images/logo.png') }}">
+            <h3>KTX Merchant</h3>
+        </div>
+
+        <a href="/vendor/dashboard"><i class="fa fa-chart-line"></i> Dashboard</a>
+        <a href="/vendor/food/create"><i class="fa fa-utensils"></i> Thêm món</a>
+        <a href="#"><i class="fa fa-box"></i> Kho</a>
+        <a href="/vendor/orders">
+            <i class="fa fa-receipt"></i> Đơn hàng
+        </a>
+        <a href="#"><i class="fa fa-money-bill"></i> Doanh thu</a>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="content">
+
+        <!-- HEADER -->
+        <div class="topbar">
+            <h2>Xin chào {{ session["vendor_name"] }}</h2>
+        </div>
+
+        <!-- KPI -->
+        <section class="kpi">
+
+            <div class="card">
+                <h4>Doanh thu</h4>
+                <h2>{{ revenue }}đ</h2>
+            </div>
+
+            <div class="card">
+                <h4>Đơn mới</h4>
+                <h2>{{ new_orders }}</h2>
+            </div>
+
+            <div class="card">
+                <h4>Đang xử lý</h4>
+                <h2>{{ processing_orders }}</h2>
+            </div>
+
+            <div class="card">
+                <h4>Món bán</h4>
+                <h2>{{ active_foods }}</h2>
+            </div>
+
+        </section>
+
+        <!-- CHART -->
+        <section class="chart-box">
+            <h3>Doanh thu 7 ngày</h3>
+            <canvas id="revenueChart"></canvas>
+        </section>
+
+        <!-- ALERT -->
+        <section class="alert-box">
+            <h3>Sắp hết hàng</h3>
+
+            {% for f in low_stock_foods %}
+            <div class="alert-item">
+                {{ f.name }}
+                <span>{{ f.remaining }}</span>
+            </div>
+            {% endfor %}
+        </section>
+
+        <!-- TOP FOODS -->
+        <section class="top-box">
+            <h3>Top món bán chạy</h3>
+
+            {% for f in top_foods %}
+            <div class="top-item">
+                {{ loop.index }}. {{ f.name }} - {{ f.sold }}
+            </div>
+            {% endfor %}
+        </section>
+
+        <!-- FOOD TABLE -->
+        <section class="food-box">
+
+            <h3>Danh sách món</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tên</th>
+                        <th>Giá</th>
+                        <th>Kho</th>
+                        <th>Trạng thái</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for food in foods %}
+                <tr>
+
+                    <td>{{ food.name }}</td>
+                    <td>{{ food.price }}</td>
+                    <td>{{ food.stock }}</td>
+
+                    <td>
+                        {% if food.status == "active" %}
+                            <span class="active">ON</span>
+                        {% else %}
+                            <span class="inactive">OFF</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <button class="toggle-btn"
+                                data-id="{{ food.id }}">
+                            Bật / Tắt
+                        </button>
+                    </td>
+
+                </tr>
+                {% endfor %}
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+const revenueData = {{ revenue_chart|tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/vendor_dashboard.js') }}"></script>
+
+</body>
+</html>

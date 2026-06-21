@@ -1,0 +1,77 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+
+        {% for category, message in messages %}
+
+        <div class="bg-yellow-100 text-yellow-700 p-3 rounded-xl mb-4">
+            {{ message }}
+        </div>
+
+        {% endfor %}
+
+    {% endif %}
+{% endwith %}
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Thanh toán</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+<div class="bg-white w-full max-w-md rounded-2xl shadow-lg p-8">
+
+    <h2 class="text-2xl font-bold text-center mb-6">
+        Chọn phương thức thanh toán
+    </h2>
+
+    <form action="{{ url_for('user.process_payment') }}"
+          method="POST">
+
+        <label class="flex items-center p-4 border rounded-xl mb-4 cursor-pointer">
+
+            <input type="radio"
+                   name="payment_method"
+                   value="COD"
+                   checked
+                   class="mr-3">
+
+            <span>
+                💵 Thanh toán khi nhận hàng
+            </span>
+
+        </label>
+
+        <label class="flex items-center p-4 border rounded-xl mb-6 cursor-pointer">
+
+            <input type="radio"
+                   name="payment_method"
+                   value="BANKING"
+                   class="mr-3">
+
+            <span>
+                🏦 Chuyển khoản ngân hàng
+            </span>
+
+        </label>
+
+        <button type="submit"
+                class="w-full bg-[#FF0000] text-white py-3 rounded-xl font-bold">
+
+            Xác nhận
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

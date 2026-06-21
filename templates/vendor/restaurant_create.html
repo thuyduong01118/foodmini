@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tạo quán ăn</title>
+</head>
+<body>
+
+<h2>Thông tin quán ăn</h2>
+
+<form
+    action="/vendor/restaurant/store"
+    method="POST"
+>
+
+    <div>
+        <label>Tên quán</label>
+        <input
+            type="text"
+            name="name"
+            required
+        >
+    </div>
+
+    <br>
+
+    <div>
+        <label>Địa chỉ</label>
+        <input
+            type="text"
+            name="address"
+            required
+        >
+    </div>
+
+    <br>
+
+    <div>
+        <label>Số điện thoại</label>
+        <input
+            type="text"
+            name="phone"
+            required
+        >
+    </div>
+
+    <br>
+
+    <button type="submit">
+        Tạo quán
+    </button>
+
+</form>
+
+</body>
+</html>

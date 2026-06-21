@@ -53,9 +53,7 @@ def register_user(fullname,
         return "EMAIL_EXISTS"
 
     hashed_password = generate_password_hash(password)
-    username = generate_username(
-        fullname
-    )
+    
     new_user = User(
 
         fullname=fullname,
@@ -65,8 +63,6 @@ def register_user(fullname,
         phone=phone,
 
         address=address,
-
-
 
         password=hashed_password
     )

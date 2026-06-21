@@ -1,6 +1,8 @@
 from flask import Flask, jsonify
 from config import Config
 from extensions import db
+from flask_migrate import Migrate
+
 
 # =========================
 # CREATE APP
@@ -12,6 +14,11 @@ app.config.from_object(Config)
 # INIT DB
 # =========================
 db.init_app(app)
+
+# =========================
+# INIT MIGRATE (PHẢI SAU app + db)
+# =========================
+migrate = Migrate(app, db)
 
 # =========================
 # IMPORT MODELS
@@ -27,11 +34,18 @@ from models.delivery_model import Delivery
 from models.tracking_model import Tracking
 from models.payment_model import Payment
 from models.review_model import Review
+from models.vendor_model import Vendor
 # =========================
 # IMPORT CONTROLLERS
 # =========================
+
 from controllers.user_controller import user_bp
 from controllers.vendor_controller import vendor_bp
+from controllers.shipper_controller import shipper_bp
+from controllers.admin_controller import admin_bp
+
+
+
 
 
 
@@ -41,13 +55,14 @@ from controllers.vendor_controller import vendor_bp
 # =========================
 app.register_blueprint(user_bp)
 app.register_blueprint(vendor_bp)
+app.register_blueprint(shipper_bp)
+app.register_blueprint(admin_bp)
 
 
 # =========================
 # CREATE TABLES
 # =========================
-with app.app_context():
-    db.create_all()
+
 
 # =========================
 # HOME

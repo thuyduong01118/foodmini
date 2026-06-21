@@ -1,29 +1,16 @@
 from extensions import db
-from datetime import datetime
+from datetime import datetime, timezone
 
 class Tracking(db.Model):
-    __tablename__ = 'tracking_logs'
+    __tablename__ = "tracking"
 
     id = db.Column(db.Integer, primary_key=True)
 
-    delivery_id = db.Column(
-        db.Integer,
-        db.ForeignKey('deliveries.id'),
-        nullable=False
-    )
+    order_id = db.Column(db.Integer, db.ForeignKey("orders.id"))
+    status = db.Column(db.String(50))
+    note = db.Column(db.String(255))
 
-    latitude = db.Column(db.Float)
-
-    longitude = db.Column(db.Float)
-
-    building = db.Column(db.String(50))
-
-    floor = db.Column(db.String(20))
-
-    timestamp = db.Column(
+    created_at = db.Column(
         db.DateTime,
-        default=datetime.utcnow
+        default=lambda: datetime.now(timezone.utc)
     )
-
-    def __repr__(self):
-        return f"<Tracking {self.id}>"

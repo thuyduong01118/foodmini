@@ -1,10 +1,29 @@
 from extensions import db
 
 class OrderItem(db.Model):
-    __tablename__ = 'order_items'
 
-    id = db.Column(db.Integer, primary_key=True)
-    order_id = db.Column(db.Integer, db.ForeignKey('orders.id'))
-    food_id = db.Column(db.Integer, db.ForeignKey('foods.id'))
+    __tablename__ = "order_items"
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    order_id = db.Column(
+        db.Integer,
+        db.ForeignKey("orders.id")
+    )
+
+    food_id = db.Column(
+        db.Integer,
+        db.ForeignKey("foods.id")
+    )
+
     quantity = db.Column(db.Integer)
+
     price = db.Column(db.Float)
+
+    food = db.relationship(
+        "Food",
+        backref="order_items"
+    )

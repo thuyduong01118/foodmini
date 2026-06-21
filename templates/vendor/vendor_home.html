@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KTXfoods Vendor Center</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-100 min-h-screen text-gray-800">
+
+<!-- ================= HEADER ================= -->
+<header class="bg-white border-b shadow-sm sticky top-0 z-50">
+
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+
+        <!-- LOGO -->
+        <div class="flex items-center gap-3">
+
+            <div class="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center text-white">
+                <i class="fa-solid fa-store"></i>
+            </div>
+
+            <div>
+                <h1 class="text-2xl font-black text-red-500">
+                    Vendor Center
+                </h1>
+            </div>
+
+        </div>
+
+        <!-- MENU -->
+        <div class="flex items-center gap-4 text-sm font-medium">
+
+            <a href="/"
+               class="hover:text-red-500 transition">
+                Trang chủ
+            </a>
+
+            <a href="/vendor/signin"
+               class="hover:text-red-500 transition">
+                Đăng nhập
+            </a>
+
+            <a href="/vendor/register"
+               class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">
+                Đăng ký Vendor
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="relative h-[500px] overflow-hidden">
+
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1400&q=80"
+         class="w-full h-full object-cover"
+         alt="vendor banner">
+
+    <div class="absolute inset-0 bg-black/60 flex items-center">
+
+        <div class="container mx-auto px-6 text-white">
+
+            <span class="bg-yellow-400 text-black px-4 py-1 rounded-full text-sm font-bold uppercase">
+                KTXfoods Partner
+            </span>
+
+            <h1 class="text-5xl font-black mt-5 leading-tight max-w-2xl">
+                Bán món ăn của bạn
+                <span class="text-yellow-300">
+                    ngay trong KTX
+                </span>
+            </h1>
+
+            <p class="mt-5 text-lg text-gray-200 max-w-xl leading-relaxed">
+                Kết nối với hàng nghìn sinh viên mỗi ngày.
+                Quản lý đơn hàng dễ dàng và phát triển quán ăn của bạn cùng KTXfoods.
+            </p>
+
+            <div class="mt-8 flex gap-4">
+
+                <a href="{{ url_for('vendor.vendor_signin') }}">Đăng nhập</a>
+                <a href="{{ url_for('vendor.vendor_register') }}">Đăng ký</a>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="container mx-auto px-4 py-16">
+
+    <div class="text-center mb-12">
+
+        <h2 class="text-4xl font-black text-red-500">
+            Tại sao nên trở thành Vendor?
+        </h2>
+
+        <p class="text-gray-500 mt-3">
+            Quản lý đơn hàng thông minh, tiếp cận sinh viên nhanh chóng.
+        </p>
+
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- CARD -->
+        <div class="bg-white p-8 rounded-2xl shadow hover:shadow-xl transition">
+
+            <div class="w-14 h-14 rounded-xl bg-red-100 text-red-500 flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <h3 class="text-xl font-bold mb-3">
+                Tăng doanh thu
+            </h3>
+
+            <p class="text-gray-500 leading-relaxed">
+                Tiếp cận hàng nghìn sinh viên trong khu ký túc xá mỗi ngày.
+            </p>
+
+        </div>
+
+        <!-- CARD -->
+        <div class="bg-white p-8 rounded-2xl shadow hover:shadow-xl transition">
+
+            <div class="w-14 h-14 rounded-xl bg-green-100 text-green-600 flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-bowl-food"></i>
+            </div>
+
+            <h3 class="text-xl font-bold mb-3">
+                Quản lý món ăn
+            </h3>
+
+            <p class="text-gray-500 leading-relaxed">
+                Dễ dàng thêm món, chỉnh sửa giá và theo dõi trạng thái bán.
+            </p>
+
+        </div>
+
+        <!-- CARD -->
+        <div class="bg-white p-8 rounded-2xl shadow hover:shadow-xl transition">
+
+            <div class="w-14 h-14 rounded-xl bg-yellow-100 text-yellow-600 flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-motorcycle"></i>
+            </div>
+
+            <h3 class="text-xl font-bold mb-3">
+                Giao hàng nhanh
+            </h3>
+
+            <p class="text-gray-500 leading-relaxed">
+                Hệ thống shipper nội khu giúp giao món nhanh chóng.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="bg-white py-16">
+
+    <div class="container mx-auto px-4">
+
+        <div class="text-center mb-12">
+
+            <h2 class="text-4xl font-black text-red-500">
+                Quy trình tham gia
+            </h2>
+
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+
+            <div>
+                <div class="w-16 h-16 bg-red-500 text-white rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
+                    1
+                </div>
+                <h3 class="font-bold mt-4 text-lg">Đăng ký</h3>
+                <p class="text-gray-500 mt-2 text-sm">Tạo tài khoản vendor.</p>
+            </div>
+
+            <div>
+                <div class="w-16 h-16 bg-red-500 text-white rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
+                    2
+                </div>
+                <h3 class="font-bold mt-4 text-lg">Chờ duyệt</h3>
+                <p class="text-gray-500 mt-2 text-sm">Admin kiểm tra thông tin.</p>
+            </div>
+
+            <div>
+                <div class="w-16 h-16 bg-red-500 text-white rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
+                    3
+                </div>
+                <h3 class="font-bold mt-4 text-lg">Đăng món</h3>
+                <p class="text-gray-500 mt-2 text-sm">Thêm menu của quán.</p>
+            </div>
+
+            <div>
+                <div class="w-16 h-16 bg-red-500 text-white rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
+                    4
+                </div>
+                <h3 class="font-bold mt-4 text-lg">Bắt đầu bán</h3>
+                <p class="text-gray-500 mt-2 text-sm">Nhận đơn và tăng doanh thu.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="py-20 bg-red-500 text-white text-center">
+
+    <div class="container mx-auto px-4">
+
+        <h2 class="text-4xl font-black mb-5">
+            Sẵn sàng trở thành đối tác?
+        </h2>
+
+        <p class="text-lg text-red-100 mb-8">
+            Tham gia hệ thống KTXfoods ngay hôm nay.
+        </p>
+
+        <a href="/vendor/register"
+           class="bg-white text-red-500 px-8 py-4 rounded-2xl font-bold text-lg hover:scale-105 transition inline-block shadow-xl">
+            Đăng ký ngay
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-black text-gray-400 py-8 text-center text-sm">
+
+    <p>
+        KTXfoods Vendor Center © 2026
+    </p>
+
+</footer>
+
+</body>
+</html>
+```

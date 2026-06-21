@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm món ăn</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/vendor_food.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Thêm món ăn</h1>
+
+        <form
+            action="/vendor/food/store"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <div class="form-group">
+                <label>Tên món</label>
+                <input
+                    type="text"
+                    name="name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Giá</label>
+                <input
+                    type="number"
+                    name="price"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Tồn kho</label>
+                <input
+                    type="number"
+                    name="stock"
+                    value="0"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Danh mục</label>
+
+                <select name="category_id">
+
+                    {% for category in categories %}
+
+                    <option value="{{ category.id }}">
+                        {{ category.name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Mô tả</label>
+
+                <textarea
+                    name="description"
+                    rows="4"
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Ảnh món ăn</label>
+
+                <input
+                    type="file"
+                    name="image"
+                    id="imageInput"
+                    accept="image/*"
+                    required
+                >
+            </div>
+
+            <div class="preview-box">
+
+                <img
+                    id="previewImage"
+                    src=""
+                    alt=""
+                >
+
+            </div>
+
+            <button type="submit">
+                Lưu món ăn
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static',
+filename='js/vendor_food.js') }}"></script>
+
+</body>
+</html>
